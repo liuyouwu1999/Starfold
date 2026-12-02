@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="320" viewBox="0 0 900 320" role="img">
+  <title>Frame pipeline</title>
+  <desc>Decoded frames pass through diff stats and duplicate gating; dropped duplicates never reach the screen. Real frames go through content-rate cadence, VideoToolbox midpoint interpolation and the enhancer (MetalFX upscale, luma-only RCAS) before display at 60 fps.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; dominant-baseline: central; }
+    .title { font-size: 14px; font-weight: 500; }
+    .sub { font-size: 12px; }
+    .arrow { stroke: #888780; stroke-width: 1.5; fill: none; }
+    .purple rect { fill: #EEEDFE; stroke: #534AB7; } .purple .title { fill: #3C3489; } .purple .sub { fill: #534AB7; }
+    .teal rect { fill: #E1F5EE; stroke: #0F6E56; } .teal .title { fill: #085041; } .teal .sub { fill: #0F6E56; }
+    .gray rect { fill: #F1EFE8; stroke: #5F5E5A; } .gray .title { fill: #2C2C2A; } .gray .sub { fill: #5F5E5A; }
+    .coral rect { fill: #FAECE7; stroke: #993C1D; } .coral .title { fill: #712B13; } .coral .sub { fill: #993C1D; }
+    .plain rect { fill: #FFFFFF; stroke: #888780; } .plain .title { fill: #444441; font-weight: 400; }
+    .note { font-size: 12px; fill: #5F5E5A; }
+    @media (prefers-color-scheme: dark) {
+      .arrow { stroke: #B4B2A9; }
+      .purple rect { fill: #3C3489; stroke: #AFA9EC; } .purple .title { fill: #EEEDFE; } .purple .sub { fill: #CECBF6; }
+      .teal rect { fill: #085041; stroke: #5DCAA5; } .teal .title { fill: #E1F5EE; } .teal .sub { fill: #9FE1CB; }
+      .gray rect { fill: #444441; stroke: #B4B2A9; } .gray .title { fill: #F1EFE8; } .gray .sub { fill: #D3D1C7; }
+      .coral rect { fill: #712B13; stroke: #F0997B; } .coral .title { fill: #FAECE7; } .coral .sub { fill: #F5C4B3; }
+      .plain rect { fill: #2C2C2A; stroke: #B4B2A9; } .plain .title { fill: #D3D1C7; }
+      .note { fill: #B4B2A9; }
+    }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#888780" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <g class="plain">
+    <rect x="30" y="40" width="150" height="56" rx="8" stroke-width="0.5"/>
+    <text class="title" x="105" y="58" text-anchor="middle">Decoded frames</text>
+    <text class="sub" x="105" y="78" text-anchor="middle">60 fps container</text>
+  </g>
+  <path class="arrow" d="M180 68 H225" marker-end="url(#arrow)"/>
+
+  <g class="teal">
+    <rect x="228" y="40" width="200" height="56" rx="8" stroke-width="0.5"/>
+    <text class="title" x="328" y="58" text-anchor="middle">FrameStatsCalculator</text>
+    <text class="sub" x="328" y="78" text-anchor="middle">Metal diff stats</text>
+  </g>
+  <path class="arrow" d="M428 68 H473" marker-end="url(#arrow)"/>
+
+  <g class="coral">
+    <rect x="476" y="40" width="175" height="56" rx="8" stroke-width="0.5"/>
+    <text class="title" x="563" y="58" text-anchor="middle">FrameDeduplicator</text>
+    <text class="sub" x="563" y="78" text-anchor="middle">strong-tile gate</text>
+  </g>
+  <path class="arrow" d="M651 68 H683" marker-end="url(#arrow)"/>
+  <g class="plain">
+    <rect x="686" y="40" width="184" height="56" rx="8" stroke-width="0.5"/>
+    <text class="title" x="778" y="58" text-anchor="middle">duplicates dropped</text>
+    <text class="sub" x="778" y="78" text-anchor="middle">never displayed</text>
+  </g>
+
+  <path class="arrow" d="M540 96 V185 H160 V230" marker-end="url(#arrow)"/>
+  <text class="note" x="350" y="176" text-anchor="middle">real frames</text>
+
+  <g class="teal">
+    <rect x="60" y="230" width="200" height="56" rx="8" stroke-width="0.5"/>
+    <text class="title" x="160" y="248" text-anchor="middle">InterpolationCadence</text>
+    <text class="sub" x="160" y="268" text-anchor="middle">content rate → quota</text>
+  </g>
+  <path class="arrow" d="M260 258 H300" marker-end="url(#arrow)"/>
+
+  <g class="coral">
+    <rect x="303" y="230" width="190" height="56" rx="8" stroke-width="0.5"/>
+    <text class="title" x="398" y="248" text-anchor="middle">FrameInterpolator</text>
+    <text class="sub" x="398" y="268" text-anchor="middle">VideoToolbox midpoint</text>
+  </g>
+  <path class="arrow" d="M493 258 H533" marker-end="url(#arrow)"/>
+
+  <g class="purple">
+    <rect x="536" y="230" width="200" height="56" rx="8" stroke-width="0.5"/>
+    <text class="title" x="636" y="248" text-anchor="middle">FrameEnhancer</text>
+    <text class="sub" x="636" y="268" text-anchor="middle">MetalFX + luma-only RCAS</text>
+  </g>
+  <path class="arrow" d="M736 258 H773" marker-end="url(#arrow)"/>
+
+  <g class="gray">
+    <rect x="776" y="230" width="110" height="56" rx="8" stroke-width="0.5"/>
+    <text class="title" x="831" y="248" text-anchor="middle">Display</text>
+    <text class="sub" x="831" y="268" text-anchor="middle">60 fps</text>
+  </g>
+</svg>
